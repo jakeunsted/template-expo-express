@@ -1,0 +1,40 @@
+{
+  "name": "template-expo-express",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "turbo run dev",
+    "dev:api": "npm run dev --workspace=@app/api",
+    "ios": "npm run ios --workspace=@app/mobile",
+    "android": "npm run android --workspace=@app/mobile",
+    "typecheck": "turbo run typecheck",
+    "test": "node --test scripts/*.test.mjs && turbo run test",
+    "build": "turbo run build",
+    "db:migrate": "npm run db:migrate --workspace=@app/api",
+    "db:rollback": "npm run db:rollback --workspace=@app/api"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.18",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "npm@11.21.3",
+  "overrides": {
+    "uuid": "^11.1.1",
+    "semver": "^7.8.6",
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.22"
+    }
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  }
+}
