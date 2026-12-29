@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Expo decides which versions of these work together. Update them with the expo-upgrade
+      # skill. Security updates still come through.
+      - dependency-name: "expo*"
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: "react-native*"
+      - dependency-name: "@types/react"
+      - dependency-name: babel-preset-expo
+      # NativeWind 4 needs Tailwind 3.
+      - dependency-name: tailwindcss
+        update-types: [version-update:semver-major]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /apps/api
+    schedule:
+      interval: weekly

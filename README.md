@@ -12,7 +12,7 @@ Building a website instead? See [template-nuxt-express](https://github.com/jakeu
 
 ## What you get
 
-- **Accounts:** register, sign in, sign out. Sessions last 28 days and renew themselves.
+- **Accounts:** register, sign in, sign out. Sessions renew themselves, and end after 28 days unused or 90 days in total.
 - **An example feature:** create, edit and delete notes, from the database table to the screen.
 - **One set of rules:** the API's request schemas and the types the app uses come from one shared package.
 - **Tests that mean something:** API tests run over HTTP against a real Postgres database, including two people trying to read each other's data.
@@ -91,6 +91,7 @@ Tests use their own `app_test` database, created automatically.
 | `PORT` | `3001` | |
 | `ACCESS_TOKEN_TTL_SECONDS` | `600` | |
 | `REFRESH_TOKEN_TTL_DAYS` | `28` | |
+| `SESSION_MAX_DAYS` | `90` | Everyone signs in again after this long, however active they are |
 | `TRUST_PROXY` | `0` | How many proxies are in front of the API |
 | `CORS_ORIGINS` | none | Only for browsers, such as the web preview. Phone apps do not need it |
 
@@ -114,7 +115,7 @@ app ──Bearer token──▶ Express ──▶ Postgres
 - Access tokens last 10 minutes. When one runs out, the app swaps the refresh token for a new pair and repeats the request. Simultaneous requests share that one swap.
 - Each refresh token works once, and only its hash is stored. If a used one turns up again more than 15 seconds later, that whole session ends, because someone may have copied it.
 - Being offline never signs anyone out. Only the API turning down the refresh token does.
-- Passwords are hashed with bcrypt. Sign-in and registration are limited to 20 attempts per address every 15 minutes.
+- Passwords are hashed with bcrypt. Sign-in and registration are limited to 20 attempts per address every 15 minutes. After 50 failures on one account, each address gets only 3 tries at it. Accounts are never locked, because that would let anyone shut out their owner.
 
 Signing out ends the session straight away, but an access token already issued stays valid until it expires.
 
@@ -182,6 +183,10 @@ Expo Go only includes Expo's own native modules. Once you add another one, switc
 | The app cannot reach the API | Check that `npm run dev:api` is running. On a phone, use the same Wi-Fi and allow Node through your firewall. With `--tunnel` or `--localhost`, set `EXPO_PUBLIC_API_URL` yourself |
 | Styles look out of date | Stop Metro, then run `npx expo start --clear` from `apps/mobile` |
 | Expo Go says the project needs another version | Update Expo Go, or use the `expo-upgrade` skill |
+
+## Security
+
+Report a problem privately, as described in [SECURITY.md](SECURITY.md). Dependabot proposes dependency updates every week.
 
 ## Licence
 
